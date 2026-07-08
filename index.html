@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>다빈치노트 홈페이지 구조 시안</title>
+</head>
+<body>
+<style>
+  :root{
+    --paper:#eef1f4; --surface:#ffffff; --ink:#1b2530; --ink-soft:#5b6672;
+    --line:#e2e6ea; --skel:#e4e9ef; --skel2:#eef1f5; --skel-tx:#96a2ae;
+    --brand:#1f6f66; --brand-ink:#ffffff;
+    --social:#b3701f; --science:#2b7a9e;
+    --s1:#c0553f; --s2:#3f6fb0; --s3:#2f9166;
+    --radius:14px; --shadow:0 10px 34px rgba(20,32,45,.10);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  .wrap{
+    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    background:var(--paper); color:var(--ink);
+    min-height:100vh; padding:26px 16px 60px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:var(--maxw); margin:0 auto}
+
+  .intro{margin:0 auto 20px; max-width:var(--maxw)}
+  .kicker{font-size:12px; letter-spacing:.14em; color:var(--brand); font-weight:800; margin:0 0 8px}
+  .intro h1{font-size:clamp(20px,3.2vw,27px); margin:0 0 10px; letter-spacing:-.02em; text-wrap:balance; font-weight:800}
+  .intro p{margin:0; color:var(--ink-soft); max-width:66ch; font-size:14.5px}
+  .controls{display:flex; flex-wrap:wrap; gap:14px 18px; align-items:center; margin-top:16px}
+  .btn{font:inherit; font-size:13px; font-weight:700; border:1px solid var(--line); background:var(--surface);
+    color:var(--ink); padding:8px 15px; border-radius:8px; cursor:pointer}
+  .btn:hover{border-color:var(--brand)}
+  .btn[aria-pressed="true"]{background:var(--brand); color:var(--brand-ink); border-color:var(--brand)}
+  .btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12.5px; color:var(--ink-soft)}
+  .lg{display:inline-flex; align-items:center; gap:7px}
+  .lg b{color:var(--ink); font-weight:700}
+  .dot{width:11px; height:11px; border-radius:3px; display:inline-block}
+  .d1{background:var(--s1)} .d2{background:var(--s2)} .d3{background:var(--s3)}
+
+  .browser{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow)}
+  .chrome{display:flex; align-items:center; gap:10px; padding:11px 14px; background:color-mix(in srgb,var(--ink) 5%,var(--surface)); border-bottom:1px solid var(--line)}
+  .tl{display:flex; gap:6px}
+  .tl i{width:11px; height:11px; border-radius:50%; background:var(--line)}
+  .url{flex:1; background:var(--paper); border:1px solid var(--line); border-radius:7px; padding:5px 12px; font-size:12.5px; color:var(--ink-soft); text-align:center}
+  .url b{color:var(--ink); font-weight:700}
+
+  .topbar{background:color-mix(in srgb,var(--brand) 9%,var(--surface)); border-bottom:1px solid var(--line); font-size:12px; color:var(--ink-soft); padding:6px 18px; display:flex; justify-content:flex-end; align-items:center; gap:8px}
+  .topbar .pill{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:700; color:var(--ink)}
+  .nav{display:flex; align-items:center; gap:6px; padding:12px 16px; flex-wrap:wrap; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface); z-index:5}
+  .brand{font-weight:900; letter-spacing:-.02em; font-size:18px; margin-right:8px; display:flex; align-items:center; gap:8px}
+  .brand .mk{width:24px; height:24px; border-radius:6px; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900}
+  .nav .spacer{flex:1}
+  .navlink{font:inherit; font-size:14px; font-weight:700; color:var(--ink-soft); background:none; border:0; padding:8px 12px; border-radius:7px; cursor:pointer}
+  .navlink:hover{color:var(--ink); background:var(--paper)}
+  .navlink[aria-current="true"]{color:var(--ink); background:var(--paper)}
+  .navlink[aria-current="true"] span{color:var(--brand)}
+  .navcta{font:inherit; font-size:12.5px; font-weight:800; border-radius:7px; padding:8px 13px; cursor:pointer; border:1px solid var(--brand)}
+  .navcta.ghost{background:none; color:var(--brand)}
+  .navcta.solid{background:var(--brand); color:var(--brand-ink); border-color:var(--brand)}
+
+  .stage-area{position:relative}
+  .page{padding:8px 0 4px}
+  #stage{animation:fade .22s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){#stage{animation:none}}
+
+  .audience{display:flex; align-items:flex-start; gap:9px; margin:14px 18px 0; padding:11px 14px; border-radius:8px;
+    background:color-mix(in srgb,var(--science) 10%,var(--surface)); border:1px solid color-mix(in srgb,var(--science) 28%,var(--line)); font-size:13px}
+  .audience .t{font-weight:800; color:var(--science); flex:none}
+
+  .subtabs{display:flex; gap:8px; margin:16px 18px 0}
+  .subtab{font:inherit; font-weight:800; font-size:14px; padding:9px 18px; border-radius:7px; cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft)}
+  .subtab[aria-pressed="true"]{color:#fff}
+  .subtab.soc[aria-pressed="true"]{background:var(--social); border-color:var(--social)}
+  .subtab.sci[aria-pressed="true"]{background:var(--science); border-color:var(--science)}
+  .subnote{margin:10px 18px 0; font-size:12.5px; color:var(--ink-soft)}
+
+  .sec{margin:16px 18px 0; border:1px solid var(--line); border-left:4px solid var(--stage,var(--line)); border-radius:10px; overflow:hidden; background:var(--surface)}
+  .sec .lab{display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:11px 15px; background:color-mix(in srgb,var(--stage) 6%,var(--surface)); border-bottom:1px dashed var(--line)}
+  .ord{width:23px; height:23px; border-radius:6px; background:var(--stage); color:#fff; font-weight:800; font-size:12.5px; display:grid; place-items:center; flex:none}
+  .stagepill{font-size:11px; font-weight:800; padding:3px 9px; border-radius:5px; color:var(--stage); background:color-mix(in srgb,var(--stage) 14%,transparent); white-space:nowrap}
+  .role{font-weight:800; font-size:15px}
+  .why{color:var(--ink-soft); font-size:12.5px; flex-basis:100%}
+  .body{padding:16px 15px 18px}
+  .fill{font-size:12px; color:var(--skel-tx); border:1px dashed color-mix(in srgb,var(--skel-tx) 55%,transparent); border-radius:6px; padding:6px 10px; display:inline-block; margin-bottom:13px; font-weight:700}
+  .fill b{color:var(--ink-soft)}
+
+  .clean .lab{display:none}
+  .clean .sec{border-left-color:var(--line)}
+  .clean .fill{opacity:.55}
+
+  .bar{height:13px; border-radius:5px; background:var(--skel)}
+  .bar.xl{height:32px}
+  .stack{display:flex; flex-direction:column; gap:9px}
+  .btnk{display:inline-block; height:38px; border-radius:7px; background:var(--brand); opacity:.9; padding:0 22px; line-height:38px; color:#fff; font-weight:800; font-size:13px; margin-top:8px}
+  .row{display:flex; gap:12px; flex-wrap:wrap}
+  .card{flex:1 1 160px; min-width:150px; border:1px solid var(--line); border-radius:9px; padding:12px; background:var(--skel2)}
+  .imgk{height:74px; border-radius:7px; background:var(--skel); margin-bottom:10px; display:grid; place-items:center; color:var(--skel-tx); font-size:11px; font-weight:700}
+  .chipnum{display:flex; gap:8px; flex-wrap:wrap}
+  .step{flex:1 1 120px; min-width:110px; border:1px solid var(--line); border-radius:9px; padding:10px 12px; background:var(--skel2); display:flex; gap:9px; align-items:center}
+  .sc{width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center; flex:none}
+  .quote{flex:1 1 200px; border:1px solid var(--line); border-radius:9px; padding:14px; background:var(--skel2)}
+  .qhead{display:flex; gap:10px; align-items:center; margin-bottom:10px}
+  .av{width:34px; height:34px; border-radius:50%; background:var(--skel)}
+  .tbl{border:1px solid var(--line); border-radius:8px; overflow:hidden}
+  .tr{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line)}
+  .tr:last-child{border-bottom:0}
+  .td{padding:9px 11px; border-right:1px solid var(--line)}
+  .td:last-child{border-right:0}
+  .tr.h .td{background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
+  .money{border:2px solid var(--brand); border-radius:10px; padding:18px; background:color-mix(in srgb,var(--brand) 8%,var(--surface)); text-align:center}
+  .money .big{font-size:19px; font-weight:900; color:var(--brand); margin-bottom:6px}
+  .check{display:flex; align-items:center; gap:10px; padding:8px 0}
+  .ck{width:20px; height:20px; border-radius:5px; background:color-mix(in srgb,var(--s3) 20%,transparent); color:var(--s3); display:grid; place-items:center; font-weight:900; font-size:12px; flex:none}
+  .banner{border-radius:10px; padding:18px; background:color-mix(in srgb,var(--stage) 10%,var(--surface)); border:1px solid color-mix(in srgb,var(--stage) 28%,var(--line)); display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:space-between}
+  .form{border:1px solid var(--line); border-radius:10px; padding:16px; background:var(--skel2); max-width:440px}
+  .field{margin-bottom:11px}
+  .field .fl{font-size:12px; color:var(--ink-soft); font-weight:700; margin-bottom:5px}
+  .field .fi{height:36px; border-radius:7px; background:var(--surface); border:1px solid var(--line)}
+  .chooser{display:flex; gap:12px; flex-wrap:wrap}
+  .choice{flex:1 1 200px; border:1.5px solid var(--line); border-radius:10px; padding:18px; text-align:center; font-weight:800; background:var(--skel2)}
+  .faq .qq{border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin-bottom:8px; background:var(--skel2); display:flex; justify-content:space-between; align-items:center; font-weight:700; color:var(--ink-soft); font-size:13.5px}
+
+  .float{position:absolute; right:14px; bottom:14px; display:flex; flex-direction:column; gap:8px; z-index:6}
+  .fb{padding:9px 14px; border-radius:7px; font-size:12px; font-weight:800; color:#fff; box-shadow:var(--shadow); border:0}
+  .fb.a{background:var(--brand)} .fb.b{background:#e6b422; color:#3a2e00} .fb.c{background:#3a4a5a}
+  .foot{margin:22px 0 0; padding:16px 18px; border-top:1px solid var(--line); color:var(--skel-tx); font-size:12px; display:flex; flex-wrap:wrap; gap:6px 18px}
+
+  .hint{font-size:12.5px; color:var(--ink-soft); margin:8px 18px 0}
+  .hint b{color:var(--ink)}
+  .disc{margin-top:18px; font-size:12.5px; color:var(--ink-soft)}
+  @media (max-width:560px){
+    .tr{grid-template-columns:repeat(2,1fr)}
+    .nav{gap:4px}
+    .navlink{padding:7px 8px; font-size:13px}
+  }
+</style>
+
+<div class="wrap">
+  <div class="intro shell">
+    <p class="kicker">다빈치노트 · 홈페이지 구조 시안</p>
+    <h1>각 페이지의 구성과 내용 순서를 확인하기 위한 시안입니다</h1>
+    <p>상단 메뉴 네 개를 선택하면 페이지가 전환됩니다. 회색 영역은 이후 채울 내용(사진·문구)의 자리이며, 각 항목 앞의 색상 표시는 해당 구간의 역할을 나타냅니다.</p>
+
+    <div class="controls">
+      <button class="btn" id="annotBtn" aria-pressed="true">역할 설명 숨기기</button>
+      <div class="legend">
+        <span class="lg"><span class="dot d1"></span><b>주목</b> 시선을 붙잡는 구간</span>
+        <span class="lg"><span class="dot d2"></span><b>설득</b> 신뢰를 쌓는 구간</span>
+        <span class="lg"><span class="dot d3"></span><b>행동</b> 신청으로 잇는 구간</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="browser shell">
+    <div class="chrome">
+      <div class="tl"><i></i><i></i><i></i></div>
+      <div class="url">www.<b>다빈치노트</b>.co.kr <span style="opacity:.6">(예시 주소)</span></div>
+    </div>
+
+    <div class="topbar">
+      <span>학부모</span><span class="pill">학습 상담</span>
+      <span style="margin-left:6px">원장</span><span class="pill">가맹 상담</span>
+    </div>
+
+    <nav class="nav" aria-label="사이트 메뉴">
+      <div class="brand"><span class="mk">다</span>다빈치노트</div>
+      <button class="navlink" data-go="main">메인</button>
+      <button class="navlink" data-go="program">프로그램</button>
+      <button class="navlink" data-go="owner">원장 가맹</button>
+      <button class="navlink" data-go="contact">문의</button>
+      <span class="spacer"></span>
+      <button class="navcta ghost">학습 상담</button>
+      <button class="navcta solid">가맹 문의</button>
+    </nav>
+
+    <div class="stage-area">
+      <div class="hint"></div>
+      <div id="stage"></div>
+      <div class="float">
+        <button class="fb a">학습 상담</button>
+        <button class="fb b">카카오톡</button>
+        <button class="fb c">가맹 문의</button>
+      </div>
+      <div class="foot"><span>㈜다빈치노트 (예시)</span><span>대표 · 사업자등록번호</span><span>전화 · 주소</span><span>유튜브 · 인스타 · 블로그</span></div>
+    </div>
+  </div>
+
+  <p class="intro shell disc">
+    색상·서체·로고는 예시입니다. 본 시안은 페이지 구성과 내용 순서를 확정하기 위한 것으로, 실제 디자인은 이후 단계에서 진행합니다.
+  </p>
+</div>
+
+<script>
+(function(){
+  var STAGE={1:['주목','var(--s1)'],2:['설득','var(--s2)'],3:['행동','var(--s3)']};
+
+  function lines(n){var a=[];for(var i=0;i<n;i++)a.push((90-i*12)+'%');return '<div class="stack">'+a.map(function(w){return '<div class="bar" style="width:'+w+'"></div>';}).join('')+'</div>';}
+  function cards(n){var h='';for(var i=0;i<n;i++){h+='<div class="card"><div class="imgk">사진</div><div class="stack"><div class="bar" style="width:70%"></div><div class="bar" style="width:95%"></div></div></div>';}return '<div class="row">'+h+'</div>';}
+  function numcards(n){var h='';for(var i=0;i<n;i++){h+='<div class="card"><div class="qhead"><div class="sc">'+(i+1)+'</div><div class="bar" style="width:60%"></div></div><div class="bar" style="width:92%"></div></div>';}return '<div class="row">'+h+'</div>';}
+  function steps(labels){return '<div class="chipnum">'+labels.map(function(l,i){return '<div class="step"><div class="sc">'+(i+1)+'</div><div class="bar" style="width:70%"></div></div>';}).join('')+'</div>';}
+  function method(){return '<div class="row" style="align-items:stretch"><div class="card" style="flex:1 1 140px"><div class="imgk" style="height:40px">학습법 명칭</div><div class="bar" style="width:80%"></div></div><div class="chipnum" style="flex:2 1 300px"><div class="step"><div class="sc">1</div><div class="bar" style="width:70%"></div></div><div class="step"><div class="sc">2</div><div class="bar" style="width:70%"></div></div><div class="step"><div class="sc">3</div><div class="bar" style="width:70%"></div></div><div class="step"><div class="sc">4</div><div class="bar" style="width:70%"></div></div></div></div>';}
+  function quotes(n){var h='';for(var i=0;i<n;i++){h+='<div class="quote"><div class="qhead"><div class="av"></div><div class="stack" style="flex:1"><div class="bar" style="width:50%"></div></div></div><div class="stack"><div class="bar" style="width:100%"></div><div class="bar" style="width:85%"></div></div></div>';}return '<div class="row">'+h+'</div>';}
+  function table(){var h='<div class="tr h"><div class="td">구분</div><div class="td">1~2학년</div><div class="td">3~4학년</div><div class="td">5~6학년</div></div>';for(var r=0;r<2;r++){h+='<div class="tr">';for(var c=0;c<4;c++)h+='<div class="td"><div class="bar" style="width:'+(c===0?'60%':'80%')+'"></div></div>';h+='</div>';}return '<div class="tbl">'+h+'</div>';}
+  function compare(){var h='<div class="tr h"><div class="td">항목</div><div class="td" style="color:var(--brand);font-weight:800">다빈치노트</div><div class="td">A사</div><div class="td">B사</div></div>';for(var r=0;r<3;r++){h+='<div class="tr">';for(var c=0;c<4;c++)h+='<div class="td" style="'+(c===1?'background:color-mix(in srgb,var(--brand) 8%,transparent)':'')+'"><div class="bar" style="width:'+(c===0?'55%':'70%')+'"></div></div>';h+='</div>';}return '<div class="tbl">'+h+'</div>';}
+  function money(){return '<div class="money"><div class="big">수수료 · 수익 배분</div><div style="color:var(--ink-soft);font-size:13px">실제 정책 수치가 크게 들어가는 자리입니다 (원장이 가장 먼저 확인하는 항목)</div></div>';}
+  function checklist(){return ['','',''].map(function(){return '<div class="check"><div class="ck">✓</div><div class="bar" style="width:60%"></div></div>';}).join('');}
+  function banner(cta){return '<div class="banner"><div class="stack" style="flex:1;min-width:180px"><div class="bar xl" style="width:60%"></div><div class="bar" style="width:80%"></div></div><div class="btnk">'+cta+'</div></div>';}
+  function form(){return '<div class="form"><div class="field"><div class="fl">이름</div><div class="fi"></div></div><div class="field"><div class="fl">연락처</div><div class="fi"></div></div><div class="field"><div class="fl">희망 지역</div><div class="fi"></div></div><div class="btnk" style="width:100%;text-align:center">상담 신청</div></div>';}
+  function hero(cta){return '<div class="stack" style="max-width:560px"><div class="bar xl" style="width:82%"></div><div class="bar xl" style="width:60%"></div><div class="bar" style="width:75%;margin-top:4px"></div><div class="btnk">'+(cta||'상담 신청')+'</div></div>';}
+  function chooser(){return '<div class="chooser"><div class="choice">학습 상담</div><div class="choice">가맹 상담</div></div>';}
+  function faq(){var h='';for(var i=0;i<3;i++)h+='<div class="qq"><span>자주 묻는 질문 '+(i+1)+'</span><span>＋</span></div>';return '<div class="faq">'+h+'</div>';}
+  function info(){return '<div class="row"><div class="card" style="flex:1 1 140px"><div class="imgk" style="height:40px">전화</div></div><div class="card" style="flex:1 1 140px"><div class="imgk" style="height:40px">카카오톡</div></div><div class="card" style="flex:1 1 140px"><div class="imgk" style="height:40px">상담 시간</div></div></div>';}
+  function mapk(){return '<div class="imgk" style="height:150px">지도 영역</div>';}
+
+  function S(stage,role,why,fill,skel){return {stage:stage,role:role,why:why,fill:fill,skel:skel};}
+
+  var PAGES={
+    main:{title:'메인', sub:'첫 페이지 · 스크롤형 단일 페이지', secs:[
+      S(1,'상단 대표 영역','브랜드를 즉시 각인시키고 다음 내용으로 유도','풀어주는 “단 하나의 문제”를 한 줄로',hero()),
+      S(1,'문제 제기','방문자가 자신의 상황으로 인식하게 함','학부모가 겪는 구체적 장면 2~3개',lines(3)),
+      S(2,'학습법 소개','문제에 대한 해결 방법 제시. 명칭을 부여해 각인','학습법 명칭 + 3~4단계',method()),
+      S(2,'신뢰 근거','해결 방법을 신뢰할 수 있는 배경 제시','경력 · 연구 · 개발 배경',cards(2)),
+      S(2,'과목 안내','프로그램을 요약하고 상세 페이지로 연결','사회 · 과학 요약 + 상세 보기',cards(2)),
+      S(2,'학습 체계','체계적으로 운영됨을 근거로 제시','학년별 · 기간별 커리큘럼',table()),
+      S(2,'후기 · 사례','제3자의 증언으로 신뢰 확보','후기 3종 — 아이 변화 / 학부모 / 교사',quotes(3)),
+      S(3,'무료 진단 안내','부담이 낮은 1차 상담 유도 지점','무료 진단 · 레벨 테스트',banner('무료 진단 신청')),
+      S(3,'가맹 안내 연결','원장 대상 페이지로 유도','가맹 안내 배너',banner('가맹 안내 보기')),
+      S(3,'상담 신청','최종 전환 지점','아이 정보 · 연락처 · 지역',form())
+    ]},
+    program:{title:'프로그램', sub:'단일 페이지에서 [사회] [과학] 항목으로 내용만 전환', subject:true, secs:[
+      S(1,'과목별 문제 제기','해당 과목에서 어려워하는 지점을 제시','과목별 어려워하는 지점',lines(2)),
+      S(2,'학습법 적용','학습법을 해당 과목에 적용하는 방식 설명','학습법의 과목 적용 방식',method()),
+      S(2,'커리큘럼','학년 · 기간 · 단원 구성 제시','학년 · 기간 · 단원 표',table()),
+      S(2,'교재 · 수업 안내','교재 지면과 수업 장면을 제시','교재 지면 · 수업 사진',cards(3)),
+      S(2,'후기 · 사례','해당 과목의 결과 제시','과목별 사례 · 후기',quotes(2)),
+      S(3,'상담 신청','전환 지점','공통 신청서',form())
+    ]},
+    owner:{title:'원장 가맹', sub:'원장(가맹 희망자) 대상 · 학부모 페이지와 내용이 구분됨', audience:true, secs:[
+      S(1,'상단 대표 영역','원장(가맹 희망자) 대상임을 명시','“원장님을 모십니다” + 상담 버튼',hero('가맹 상담 신청')),
+      S(2,'지원 혜택','초기 관심 확보','제공 혜택 · 지원 항목',cards(2)),
+      S(2,'원장 후기','기존 원장의 증언 제시','원장 인터뷰 · 정착 사례',quotes(2)),
+      S(2,'가맹 강점 6가지','핵심 강점을 항목으로 정리','①수익 ②교재 ③원장 교육 ④근무 시간 ⑤홍보 지원 ⑥지역 보호',numcards(6)),
+      S(2,'수익 구조','원장의 핵심 관심사. 숨기지 않고 제시','수수료 · 수익 배분 (실제 수치)',money()),
+      S(2,'타사 비교','경쟁 브랜드 대비 우위 제시','브랜드 비교표',compare()),
+      S(2,'추천 대상','적합 여부를 스스로 판단하게 함','추천 대상 체크리스트',checklist()),
+      S(3,'개설 절차','진행 단계 안내로 불확실성 제거','개설 순서 1 · 2 · 3',steps(['상담','계약','개원'])),
+      S(3,'가맹 상담 신청','전환 지점','이름 · 연락처 · 희망 지역',form())
+    ]},
+    contact:{title:'문의', sub:'연락처 및 신청서', secs:[
+      S(1,'상담 유형 선택','학습 상담과 가맹 상담을 구분','두 갈래 선택',chooser()),
+      S(3,'신청서','상담 접수','이름 · 연락처 · 내용',form()),
+      S(3,'연락처 안내','즉시 연결 수단 제공','전화 · 메신저 · 상담 시간',info()),
+      S(2,'오시는 길','위치 안내','지도 · 주소',mapk()),
+      S(2,'자주 묻는 질문','남은 의문 해소','FAQ',faq())
+    ]}
+  };
+
+  var stage=document.getElementById('stage');
+  var current='main', subject='soc';
+  (function(){var h=(location.hash||'').slice(1); if(h){var p=h.split('-'); if(PAGES[p[0]]) current=p[0]; if(p[1]==='soc'||p[1]==='sci') subject=p[1];}})();
+
+  function render(){
+    var p=PAGES[current];
+    var html='';
+    if(p.audience){html+='<div class="audience"><span class="t">안내</span><span>이 페이지는 학부모가 아니라 원장(가맹 희망자)을 대상으로 합니다. 따라서 아동 학습이 아니라 수익 · 운영 관점의 내용이 들어갑니다.</span></div>';}
+    if(p.subject){
+      html+='<div class="subtabs"><button class="subtab soc" data-sub="soc" aria-pressed="'+(subject==='soc')+'">사회</button><button class="subtab sci" data-sub="sci" aria-pressed="'+(subject==='sci')+'">과학</button></div>';
+      html+='<div class="subnote">현재 <b>['+(subject==='soc'?'사회':'과학')+']</b> 항목이 선택되어 있습니다. 항목을 변경하면 아래 내용만 바뀌며, 구성과 순서는 동일합니다. (페이지는 새로 열리지 않습니다)</div>';
+    }
+    p.secs.forEach(function(s,i){
+      var st=STAGE[s.stage];
+      html+='<section class="sec" style="--stage:'+st[1]+'">'
+        +'<div class="lab"><span class="ord">'+(i+1)+'</span><span class="stagepill">'+st[0]+'</span><span class="role">'+s.role+'</span><span class="why">'+s.why+'</span></div>'
+        +'<div class="body"><span class="fill">채울 내용 : <b>'+s.fill+'</b></span>'+s.skel+'</div>'
+        +'</section>';
+    });
+    stage.innerHTML=html;
+    Array.prototype.forEach.call(stage.querySelectorAll('.subtab'),function(b){b.addEventListener('click',function(){subject=b.getAttribute('data-sub'); render();});});
+    document.querySelector('.hint').innerHTML='현재 화면 : <b>'+p.title+'</b> — '+p.sub;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){
+    b.addEventListener('click',function(){
+      current=b.getAttribute('data-go');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(x){x.setAttribute('aria-current', x===b?'true':'false');});
+      render();
+      document.querySelector('.stage-area').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  (document.querySelector('[data-go="'+current+'"]')||document.querySelector('[data-go="main"]')).setAttribute('aria-current','true');
+
+  var annot=document.getElementById('annotBtn');
+  annot.addEventListener('click',function(){
+    var on=annot.getAttribute('aria-pressed')==='true';
+    annot.setAttribute('aria-pressed', String(!on));
+    annot.textContent = on ? '역할 설명 보기' : '역할 설명 숨기기';
+    document.querySelector('.browser').classList.toggle('clean', on);
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
