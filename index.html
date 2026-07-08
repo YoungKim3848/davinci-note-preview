@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>다빈치노트 홈페이지 구조 시안</title>
+<title>다빈치노트 홈페이지 구조 1차 시안</title>
 </head>
 <body>
 <style>
@@ -145,16 +145,16 @@
 
 <div class="wrap">
   <div class="intro shell">
-    <p class="kicker">다빈치노트 · 홈페이지 구조 시안</p>
-    <h1>각 페이지의 구성과 내용 순서를 확인하기 위한 시안입니다</h1>
-    <p>상단 메뉴 네 개를 선택하면 페이지가 전환됩니다. 회색 영역은 이후 채울 내용(사진·문구)의 자리이며, 각 항목 앞의 색상 표시는 해당 구간의 역할을 나타냅니다.</p>
+    <p class="kicker">다빈치노트 · 홈페이지 구조 1차 시안</p>
+    <h1>각 페이지의 구성과 내용 순서를 확인하기 위한 시안으로 참고 바랍니다.</h1>
+    <p>회색 영역은 이후 채워야 할 내용(사진·문구)의 자리이며,<br>각 항목 앞의 색상 표시는 해당 구간의 역할을 나타냅니다.</p>
 
     <div class="controls">
-      <button class="btn" id="annotBtn" aria-pressed="true">역할 설명 숨기기</button>
+      <button class="btn" id="annotBtn" aria-pressed="true">역할 설명</button>
       <div class="legend">
-        <span class="lg"><span class="dot d1"></span><b>주목</b> 시선을 붙잡는 구간</span>
-        <span class="lg"><span class="dot d2"></span><b>설득</b> 신뢰를 쌓는 구간</span>
-        <span class="lg"><span class="dot d3"></span><b>행동</b> 신청으로 잇는 구간</span>
+        <span class="lg"><span class="dot d1"></span><b>HOOK</b> 시선 잡는 구간</span>
+        <span class="lg"><span class="dot d2"></span><b>설득요소</b> 신뢰 쌓는 구간</span>
+        <span class="lg"><span class="dot d3"></span><b>CTA</b> 신청 문의 유도 구간</span>
       </div>
     </div>
   </div>
@@ -165,16 +165,11 @@
       <div class="url">www.<b>다빈치노트</b>.co.kr <span style="opacity:.6">(예시 주소)</span></div>
     </div>
 
-    <div class="topbar">
-      <span>학부모</span><span class="pill">학습 상담</span>
-      <span style="margin-left:6px">원장</span><span class="pill">가맹 상담</span>
-    </div>
-
-    <nav class="nav" aria-label="사이트 메뉴">
+     <nav class="nav" aria-label="사이트 메뉴">
       <div class="brand"><span class="mk">다</span>다빈치노트</div>
-      <button class="navlink" data-go="main">메인</button>
+      <button class="navlink" data-go="main">브랜드</button>
       <button class="navlink" data-go="program">프로그램</button>
-      <button class="navlink" data-go="owner">원장 가맹</button>
+      <button class="navlink" data-go="owner">다빈치 가맹</button>
       <button class="navlink" data-go="contact">문의</button>
       <span class="spacer"></span>
       <button class="navcta ghost">학습 상담</button>
@@ -186,15 +181,14 @@
       <div id="stage"></div>
       <div class="float">
         <button class="fb a">학습 상담</button>
-        <button class="fb b">카카오톡</button>
-        <button class="fb c">가맹 문의</button>
+        <button class="fb b">카카오톡 문의</button>
       </div>
       <div class="foot"><span>㈜다빈치노트 (예시)</span><span>대표 · 사업자등록번호</span><span>전화 · 주소</span><span>유튜브 · 인스타 · 블로그</span></div>
     </div>
   </div>
 
   <p class="intro shell disc">
-    색상·서체·로고는 예시입니다. 본 시안은 페이지 구성과 내용 순서를 확정하기 위한 것으로, 실제 디자인은 이후 단계에서 진행합니다.
+    현재 색상·폰트·로고는 예시입니다. 본 시안은 페이지 구성과 내용 순서 기획용으로, 실제 디자인은 이후 단계에서 진행합니다.
   </p>
 </div>
 
@@ -224,8 +218,8 @@
 
   var PAGES={
     main:{title:'메인', sub:'첫 페이지 · 스크롤형 단일 페이지', secs:[
-      S(1,'상단 대표 영역','브랜드를 즉시 각인시키고 다음 내용으로 유도','풀어주는 “단 하나의 문제”를 한 줄로',hero()),
-      S(1,'문제 제기','방문자가 자신의 상황으로 인식하게 함','학부모가 겪는 구체적 장면 2~3개',lines(3)),
+      S(1,'상단 히어로 섹션','브랜드 히어로 페이지로 슬로건 및 공감 요소로 다음 내용으로 유도','다빈치 소구점 한 줄 정의',hero()),
+      S(1,'문제 제기 섹션','타깃이 자신의 상황으로 인식하게 함','학부모가 겪는 구체적 장면 2~3개',lines(3)),
       S(2,'학습법 소개','문제에 대한 해결 방법 제시. 명칭을 부여해 각인','학습법 명칭 + 3~4단계',method()),
       S(2,'신뢰 근거','해결 방법을 신뢰할 수 있는 배경 제시','경력 · 연구 · 개발 배경',cards(2)),
       S(2,'과목 안내','프로그램을 요약하고 상세 페이지로 연결','사회 · 과학 요약 + 상세 보기',cards(2)),
